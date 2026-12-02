@@ -1,0 +1,44 @@
+# English Translation of Call with Abhinay
+
+- **00:00 – 00:09**
+  - **You:** Yeah, I can hear your voice, but you can't hear what I'm saying.
+  - **Abhinay:** Ah, no problem, can you hear me now?
+  - **You:** Yeah, it's okay now.
+- **00:10 – 00:16**
+  - **Abhinay:** So basically, actually... (inaudible/muffled)
+- **00:16 – 00:32**
+  - **You:** Here, just like you said, I tried applying the inverse. When I apply the inverse, there's only one use case for "unspent," right? For that, it's coming out to 100%, but for the others, there are variations.
+- **00:32 – 00:38**
+  - **Abhinay:** Uh-huh, inverse minus one... (muffled)
+- **00:38 – 00:58**
+  - **You:** And here, looking at the final GC (Gift Card) value in the previous split, normally for the first user, out of 400 it should actually be 44. But it's coming out to 27 after doing the inverse and normalizing. I did the inverse—I mean, normalized it—at the customer level.
+- **00:58 – 01:10**
+  - **Abhinay:** Don't do the inverse at the customer level; do it at the customer category level.
+  - **You:** Category... yeah, I'm doing that below, right? Below, I did it separately for everyone again—and also separately for bills, cards...
+- **01:11 – 01:17**
+  - **Abhinay:** Customer category means here you have bills, cards, shopping... did you do this using sample data?
+  - **You:** Yeah, yes.
+- **01:17 – 01:32**
+  - **Abhinay:** Okay, actually, skip the sample data now. The original queries are in the folder already shared with you.
+  - **You:** Yes, 65, 67... those are there, I saw them.
+  - **Abhinay:** Okay, take the original query from there and work on it.
+  - **You:** Okay.
+- **01:32 – 01:44**
+  - **Abhinay:** Okay? And in the original query, you'll have something called "credit segment."
+  - **You:** Okay.
+  - **Abhinay:** Apply similar logic in that credit segment.
+  - **You:** Okay.
+- **01:45 – 02:06**
+  - **You:** Uh... now, it came out like this, right? Are you saying to take it like that now? I mean, here I did the unspent inverse, right...
+  - **Abhinay:** Yeah, no problem, take this as is. However, wherever there are special conditions for users—like less than 10,000 or less than 1,000—ignore those.
+  - **You:** Okay. Okay, more than 10,000...
+- **02:06 – 02:29**
+  - **Abhinay:** Yeah, next time—probably tomorrow or so—send me the full file, like at the overall GC level, the working file. After that, there's a Stores P&L one; I'll explain about that. So, leave this sample data alone—nothing much makes sense in the sample data.
+  - **You:** Okay.
+  - **Abhinay:** Okay?
+  - **You:** Mm-hmm.
+- **02:29 – 02:41**
+  - **Abhinay:** Go ahead and do it. Probably in the evening after going home, if you have any doubts, just give me a call. Call me directly on the phone.
+  - **You:** Alright. Okay.
+  - **Abhinay:** Hmm. Okay, bye.
+  - **You:** Yeah.
