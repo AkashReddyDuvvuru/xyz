@@ -1,0 +1,50 @@
+Overview & Timeline (00:00 – 00:55)
+ * Audio check: Quick check that Akash can hear properly.
+ * Lead: Here’s the project and what we need to do. We got a push project to onboard the Jazz system—currently being implemented for IN (India)—for the MENA region (a group of 4–5 countries combined). It took around one and a half years to build for IN, and Dhruv has given me one week for this, God knows why. [laughs] Apparently it’s already been pitched/sold, so we need to build and deliver something quickly.
+Akash’s Role & Architecture (00:55 – 02:18)
+ * Lead: I’ll walk you through how it’ll work—nothing to stress about. Akash, since you haven’t had formal KT on this structuring yet, I asked Priyam to have you work with us on this project. Working hands-on will help you understand how we deploy and the phases involved, so you can pick up the next project independently with Abhinay. This project is a collaboration between me and Abhinay.
+ * Architecture: Like the WebLab project Siddharth built, we’ll follow three pipelines:
+   * Back end
+   * Knowledge base (the main brain—essentially a Claude Code skill coming from Abhinay, stored in a Git repo)
+   * Front end (the MCP)
+ * Action: Siddharth, share the pipeline code with Akash. Akash, put it in Claude and review the architecture (not line-by-line code).
+Execution Flow & Data Fragmentation (02:19 – 04:05)
+ * Lead: You’ll see that Claude Code is hosted in an ECS cluster. It invokes the skill, runs one or a few queries (unlike WebLab, which had multiple steps), fetches the output, and returns it to the user.
+ * POC expectation: We aren’t building everything end-to-end in one week. We want a working POC/prototype. Right now, Abhinay’s data sources only cover about 50–60 WBR metrics.
+ * The main challenge:
+   * For IN data sources, we use DataNet (Digits sits on our own Redshift cluster).
+   * For worldwide data sources, we use Cradle, which queries Andes.
+   * However, MENA teams have their own separate Redshift clusters that aren’t exposed to Andes, so Cradle can’t query them.
+Hubble & Production Open Questions (04:05 – 05:45)
+ * Lead: There’s a tool called Hubble—think of it like a cloud version of our local SQL Workbench with multiple clusters behind it. Users get allow-listed to specific clusters, pick one, and run queries. Abhinay says it’s available programmatically, so we’ll invoke it through Claude Code once we’re added.
+ * We won’t fully productionize it right now (which would involve creating an IAM role/Lambda and handling allow-listing inside and outside Hubble—those are still open questions).
+Target POC Workflow & Team Banter (05:45 – 07:35)
+ * [Brief banter joking about Siddharth going on leave and returning on January 4th—the day the POC goes to Dhruv.]
+ * End-to-end POC flow:
+   * Store Abhinay’s knowledge base in a Git repo as a Claude Code skill.
+   * Use Maxis API (which already works locally) to pull open SIM tickets.
+   * Use the knowledge base to generate the query.
+   * Run the query through Hubble.
+   * Post an AI-assisted comment back onto the SIM via Task AI / Maxis API.
+ * If we can handle 70–80% of their 20–30 open SIMs, that’s a strong enough POC—we don’t need 100%. This will be our first AI product for IS.
+Immediate Assignments & Quick Connector (07:35 – 10:00)
+ * Akash: Connect with Siddharth today to get the code and understand the architecture steps (Step 1, 2, 3…, not the skill itself).
+ * Kuldeep: Look into Maxis API today (note: the Advanced Analytics account already has it configured, though we won’t get access to that account).
+ * Kuldeep (on the earlier request about the Quick connector / WebLab MCP): Before moving to that, I need to deploy the MCP security fixes. After that, there are two paths: if it directly supports our IAM-configured MCP with a connector, it should be quick; otherwise we’ll need an alternative. Right now I’m raising the audit CRs, then I’ll investigate and report back.
+Maxis API Access & Raising SIMs (10:00 – 12:35)
+ * Siddharth: I haven’t used Maxis API directly—only heard discussions about approvals. It’s just for SIMs, right?
+ * Lead: Yes, just to read SIMs and their data. Right now our Maxis API calls go through our own Midway, so we need to bypass that. Siddharth, this will also unblock your dashboard’s trigger analysis part, which still can’t read SIMs. Once this is a service, we can plug it into your dashboard.
+ * Kuldeep: For MCP, do we also need to automate raising SIMs?
+ * Lead: As far as I know (my info is 9 months old), Maxis API doesn’t give write access to create SIMs.
+ * Siddharth: We could write the request details to DynamoDB and display them on our dashboard via a separate table.
+ * Lead: That wouldn’t actually raise a tracked SIM—it’s not audit-tracked, and Dhruv won’t approve it. Still, since Maxis API recently gained the AI-assisted comment feature, check whether they’ve added write access for raising SIMs too.
+Next Steps, Email Thread & Fragmented Clusters (12:35 – 16:10)
+ * Lead: Today, just complete those investigations—I’ll finalize the full plan once I receive Abhinay’s knowledge base and know which clusters we need allow-listing on. Let’s meet Monday at Building 37 to review next steps.
+ * Email check: The team briefly sorts out a screenshot in chat for Dhruv’s email thread (“Data products launching GenAI ad-hoc analysis”), since Kuldeep wasn’t on the mailing list.
+ * Broadcast context: Siddharth attended yesterday’s broadcast with MENA folks (including Mira and Ayush). Their data is heavily fragmented across regions like us-east-1 and multiple clusters. Goutham Nair is the BI POC (Dhruv’s counterpart for MENA). Unlike us—where we keep everything in the Digits sandbox—they haven’t consolidated their clusters yet, which is the hardest part of this project.
+Ownership, Git Strategy & Wrap-up (16:10 – 18:07)
+ * Lead: From the email, ownership is clear:
+   * Abhinay & Priyam: Provide the knowledge base and required data sources.
+   * Our team: Make sure the harnessing/infrastructure works properly.
+ * Git branching: For the POC, we’ll keep the knowledge base on the main line. Once stable, we’ll branch it and hand that branch over completely to the MENA team—we’ll retain infrastructure ownership, while they maintain their own knowledge base (Abhinay can’t maintain a non-IN one).
+ * Closing: Connect and look into your tasks today; we’ll sync on Monday. [Brief casual sign-off asking about playing badminton in the evening; the last ~40 seconds are mostly silence and background noise.]
