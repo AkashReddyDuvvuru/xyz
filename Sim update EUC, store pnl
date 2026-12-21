@@ -1,0 +1,141 @@
+00:00 – 00:45 | Setting up the UC P&L SIM
+ * Speaker 1: This is the Finance folder. Do you know how to create a SIM in this?
+ * You: Okay. Uh, do I need to create it? Alright, I still need to do it now.
+ * Speaker 1: Okay, cool. So basically, I’ll tell you what to do. Duplicate any existing SIM. Okay?
+ * You: Okay.
+ * Speaker 1: After duplicating it, you remember how you’ve been telling me about Bills and FSP on UC P&L?
+ * You: Mm.
+ * Speaker 1: You worked on that, right? So basically, set the SIM title as: “EUC P&L at Payment Instrument – Rate Card”. Create a SIM with that title, okay?
+ * You: Okay.
+00:45 – 02:15 | Summary & Uploading Details
+ * Speaker 1: Put that as the title. In the summary, write: “BP FSP rate card needs to be changed as per the ingestion file.” Okay?
+ * You: Mm. Okay.
+ * Speaker 1: Write the details.
+ * You: Okay.
+ * Speaker 1: Okay? And after writing it, I’ve already shared all the details with you.
+ * You: Alright.
+ * Speaker 1: Okay. EUC... (pause)
+ * You: So if I need to give any updates, should I keep giving them in this SIM?
+ * Speaker 1: Yes, basically I want all updates related to this in this SIM. Okay?
+ * You: Okay.
+ * Speaker 1: Let me see... (checking screen) Okay, so basically you already have this link, right?
+ * You: Uh, yes, I think I have it. Oh, yes, it’s here.
+ * Speaker 1: So this link has everything—four ETLs.
+ * You: Uh-huh.
+ * Speaker 1: Okay? I’ve already shared CLP dashboard access with you too.
+ * You: Mm.
+ * Speaker 1: Okay? So in that SIM, first of all, upload all these details. Leave out the C++ links. There will be SQL queries and all of these.
+ * You: Okay.
+02:15 – 04:00 | Context, Comments & SOP
+ * Speaker 1: So basically, the thing is—first of all, in that table, upload all these details: what the summary file is, what the biller-level validation file is, and why we are actually doing this. The context is: there is an existing upstream table in this called biller.<something>.
+ * You: Okay.
+ * Speaker 1: We used to pull the rate card from that table, and the rate card in it is wrong. So only for the EUC P&L Payment Instrument, we are updating the rate card. Write that the Finance team shared those rate card details, and all the details are in the latest ingestion file.
+ * You: Okay.
+ * Speaker 1: So write all that context in the comments, upload all these details, and after that, write an SOP for updating the rate card. The SOP should say: whenever there is any rate card change, Finance has already been given a KT, and according to that KT, the Finance team will go and upload the rate card into that table so it refreshes automatically. Write the SOP covering that process.
+ * You: Okay. Put that in wording, okay.
+ * Speaker 1: Okay? So create a SIM and write all of this. I’ve already shared the data you sent with them for validation.
+ * You: Mm.
+ * Speaker 1: Once they confirm the validation, I’ll let you know that it’s confirmed. Then whatever details are in that ETL, those same ETLs will need to be updated across all of them—month-level, week-level, day-level, and RTD-level. Okay?
+ * You: Okay.
+ * Speaker 1: So going forward, you will own the SIM you create.
+ * You: Alright, okay.
+04:00 – 06:10 | Stores P&L Handover & Draft Logics
+ * Speaker 1: Okay, that’s number one. And number two: you’ve already worked on Stores P&L, right?
+ * You: Mm-hm.
+ * Speaker 1: I’ll send you the latest files for Stores P&L, okay?
+ * You: Okay.
+ * Speaker 1: Is this on the Finance side? Do I need to update the SIM under Finance?
+ * Speaker 1: Yes, the first one you worked on (EUC P&L) is under Finance. Now what I’m sending you is already on Stores P&L. So you will own this SIM too.
+ * You: Okay.
+ * Speaker 1: Okay? So as of now, you’re handling both of these projects end-to-end.
+ * You: Okay.
+ * Speaker 1: And I’m keeping this as is. Right now, I suddenly remembered this last night and I’m uploading it with some changes.
+ * You: Mm.
+ * Speaker 1: So basically, what to mention in it: remember the draft you shared last time?
+ * You: Mm.
+ * Speaker 1: Like, you needed two drafts: one with the existing drivers’ logics and one with these logics.
+ * You: Mm-hm.
+ * Speaker 1: Upload the second draft’s logics—what you did—into that SIM once.
+ * You: Okay.
+ * Speaker 1: For the third draft, according to the logic, we are taking only Amazon-funded Cashback and Amazon-funded IBD logics.
+ * You: Okay. Are you referring to Version 1 and Version 2—the customer fees ones?
+ * Speaker 1: Uh, no, no. You showed me Version 9 and Version 10 in your chat. Before starting Bills and FSP, you did this, right?
+ * You: Oh, right, right—customer fees and all that, shipping...
+ * Speaker 1: Yes. So basically, what you shared for Version 1 and Version 2 is correct—upload those logics as is.
+ * You: Mm.
+ * Speaker 1: Now in the latest one, write that in the final draft, the changes are: for Marketplace Promotion, RA, and 3P, we are taking only Amazon-funded Cashback and IBD.
+ * You: Okay.
+ * Speaker 1: Write a slightly detailed line about that, okay?
+ * You: Mm-hm, I’ll explain it.
+ * Speaker 1: Once this query is run, I’ll send this folder as is.
+ * You: Okay.
+ * Speaker 1: This folder will have both V9 and V10, okay?
+ * You: Mm.
+06:10 – 07:35 | Full Ownership, SQL Queries & Deadlines
+ * Speaker 1: So basically, going forward, I won’t be involved in either of these two projects.
+ * You: Okay.
+ * Speaker 1: You should handle both projects as is going forward. So:
+   * First, upload this dashboard link in V9.
+   * Second, keep these SQL queries ready, because at the end you’ll need to combine all these queries and carry forward the dashboard as well.
+ * You: Okay.
+ * Speaker 1: So from tomorrow onwards, going forward, I want to see updates in both SIMs on a daily basis. Of course, if I mention any changes, update them as changes made. So I’ll say that you are handling both projects. Of course, you did both projects—for Stores P&L, I’m just doing the final version. For EUC P&L, I sent what you did for validation and they gave the rate card. So I’ll send you both folders.
+ * You: Okay.
+ * Speaker 1: Handle both folders going forward. After that, my idea is: going forward, whatever SIMs come in under Finance...
+ * You: One second...
+ * Speaker 1: ...any SIMs coming in under Finance, I’ll keep assigning them to you.
+ * You: Okay, your voice is breaking up.
+ * Speaker 1: Okay. Going forward—
+ * You: Oh, okay.
+ * Speaker 1: —as of now, handle these two projects. You need to document all details of these two projects in the SIM.
+ * You: Alright, alright.
+ * Speaker 1: Okay? Document all the SIM details for both projects by today. After that, I’ll give you a KT. Overall, for the Finance folder on a daily basis—whether it’s day-to-day or ad-hoc—you should handle the entire Finance folder.
+ * You: Okay. Four projects in total?
+ * Speaker 1: Got it?
+ * You: Okay. Can you hear me now? Yes, I can hear you, I can hear you.
+07:35 – 09:05 | Today’s Timeline, Stakeholders & Mihir’s Hosting Project
+ * Speaker 1: I’ll share both folders. I’ve already shared the EUC P&L one with you. So create the EUC P&L SIM and upload all the details.
+ * You: Okay.
+ * Speaker 1: For Stores P&L, as soon as it finishes running, I’ll send it in another hour. Once I send it, upload everything into that SIM.
+ * You: Okay.
+ * Speaker 1: By EOD today, I want both SIMs updated with all the details.
+ * You: Okay.
+ * Speaker 1: So that at least tomorrow I won’t have it hanging over me.
+ * You: Okay.
+ * Speaker 1: Once you handle these two projects end-to-end, I’ll put you directly in front of the stakeholders.
+ * You: Mm.
+ * Speaker 1: And going forward, you’ll handle the projects directly.
+ * You: Okay.
+ * Speaker 1: In parallel, along with Mihir, I’ll also involve you in a new project—related to hosting and all those things, relevant to your experience.
+ * You: Mm.
+ * Speaker 1: Once we get clarity on that project, I’ll involve you in it too, so from our team’s side, you’ll be the POC.
+ * Side voice / You: (brief aside) "Take that photo." / "Uh, I’m coming. I’m already in it."
+ * Speaker 1: You’re already in it, right? So basically, from my side, you’ll be the POC for that part.
+ * You: Okay. So here I’ll be given backend work, right?
+ * Speaker 1: Yes, backend work—hosting. Learn the first project; once you’re comfortable with it, I’ll have you handle projects directly going forward.
+ * You: Okay.
+09:05 – 11:09 | Workload Plan, Mimansa, January & Daily Syncs
+ * You: So right now, from your side I need to update 2 SIMs, and from Mihir’s side 2 SIMs—total 4 SIMs to update. Okay.
+ * Speaker 1: Okay? So going forward, my idea is: you take up Finance projects and drive them end-to-end. On Mihir’s side, once you get used to hosting, if you want, we can reduce your Finance workload and increase hosting.
+ * You: Okay.
+ * Speaker 1: We can discuss that. But tentatively, for the next 2–3 weeks, focus on these two things in parallel.
+ * You: Okay.
+ * Speaker 1: Because my workload is also getting a bit heavy.
+ * You: Mm.
+ * Speaker 1: So we can’t drop the Finance folder as is, at least. Okay? Mimansa also works on the Finance folder. Mimansa is currently primary for the Finance folder, but for whatever projects I’m giving you, you will be the POC.
+ * You: Okay.
+ * Speaker 1: And once I discuss with Mihir, once you’re comfortable with hosting and all that, and once Mihir’s project is done, we’ll discuss what you want to do further. I’ll come to the office in January, right?
+ * You: Yes.
+ * Speaker 1: When I come to the office, we’ll talk about what you’re comfortable with and what you want to work on, and decide the plan accordingly.
+ * You: Okay.
+ * Speaker 1: The last 2 weeks were a bit busy, but going forward I’m scheduling a daily meeting—daily connects.
+ * You: Okay.
+ * Speaker 1: So we’ll sit in the daily connect and discuss what you’re working on daily, your focuses, and what you want to do.
+ * You: Okay.
+ * Speaker 1: Cool.
+ * You: Mm.
+ * Speaker 1: For now, create a SIM for EUC P&L and upload those details. In the meantime, I’ll send you the second one.
+ * You: Alright, okay.
+ * Speaker 1: Got it?
+ * You: Mm-hm.
+ * Speaker 1: Cool, bye.
+ * You: Okay.
