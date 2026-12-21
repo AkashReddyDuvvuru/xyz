@@ -1,0 +1,91 @@
+00:00 – 01:30 | SIM Updates & Project Intro
+Let’s start. Right now, we’ll discuss who is doing what and what needs to be done. I’ll send you guys a recurring calendar invite for Tuesdays and Thursdays—just a half-hour block. That’s nothing more than a reminder to update your SIMs twice a week. No one needs to join any call; just sit for half an hour twice a week and update them, nothing else.
+By the way, Akash will be working with us on one of the projects. Since we weren’t able to give him a proper KT, I’ve asked Priyam and Abhinay—who works on this project—to help so he has proper guidance on what to do. Mostly you’ll be out during this time, so Akash, listen carefully.
+01:30 – 03:00 | Scope & Expectations (MENA Skill)
+So this is basically the skill for the MENA region. Let’s go step by step.
+First of all, what are we building? We’re building that for MENA. Now, what is the expectation? Dhruv has committed everywhere on email that it’ll be built in 7 days.
+(Laughter / cross-talk) How can something that’s been stuck for 1.5 years be promised in 7 days?
+“This is completely different, okay, but let’s not go there.”
+Where does this expectation come from? What are you guys selling to them?
+Alright, let’s keep it simple. What his expectation is, is that we’ll be able to run the query. And before that, it should ideate, right? Yes—that ideation part to write the query is the knowledge base itself, which is owned by Abhinay. We are not owning that part; he knows how the query is generated.
+Akash, by the way, you’ll be taking the lead on this project. He’ll be helping you. I want you to do most of the deployment here, because if you get stuck anywhere, you’ll ask questions and get clarity.
+03:00 – 04:22 | Pipeline Split & Knowledge Base Git Repo
+Just like we divided that other pipeline, we’ll do one pipeline for the knowledge base and one pipeline for the backend. Don’t think about the frontend right now—the frontend is the MCP, which we’ll think about later. These two things are what I’m thinking we can build within this period. Of those, the knowledge base belongs to Abhinay, not us—so we need to build one pipeline for the backend.
+Right now, this knowledge base is a zip folder. Akash, have you ever created a Git repo previously within Amazon? No? Okay. Using the file I sent you, create a Git repo. Ask them which Bindle resource to put it in—INP DSI Lambda or whichever. Create it in that Bindle resource, give access to Abhinay, and tell him that whenever he raises a change (since he’s also trying to gather more data during this period, there will be more changes in the knowledge base), he makes those changes directly in that Git repo. We won’t take loose files. That part isn’t owned by us—you just create it, give it to him, and pull/sync from the mainline.
+04:22 – 06:15 | Backend Infra, DataNet, Cradle & Hubble
+For the backend, use the infra he created—you guys connected last week, right? He’s using Claude Code; we’ll use the same thing. For his queries, you’ll see there are two things: DataNet and Cradle. DataNet is anything running within the IN (India) region; if the data is in a different region, it’s queried via Cradle.
+Now, there are also tables and clusters outside—something called Hubble. From what I got from Abhinay, through this knowledge base he’s able to query Hubble programmatically. I know for a fact that access will be via Midway only. Leave that part to me for now—I’ll work with Abhinay to get our IAM roles and everything onboarded there.
+Hubble is basically just a frontend containing many separate clusters, including our IN cluster. Similarly, MENA will have 3–4 separate clusters. Which regions are in MENA? AUSC, Saudi—not BRMX, wait, not all the ones we do for IES. Right now, I don’t think you’ll be able to run those queries because Abhinay and Mimansa are already onboarded to those clusters, and we’re not. I’ve asked them to get us onboarded; they’ll connect with Gautam Nair’s team to do that. Again, that’s on him to get access.
+06:15 – 08:08 | Prototype, Cloud Desktop & Auth
+What I want you to do is build a very simple prototype first—don’t jump straight into the crux. Build a simple prototype and see if, through this knowledge base, you can write the queries. Create a group with Mimansa (she has access) and ask her, “Can you run this query for us?” Involve Mimansa because she has access.
+Then this backend I’m talking about has to be an ECS cluster with Claude Code CLI sitting on it. Currently, use the person’s Midway as the auth type rather than anything else.
+(Cross-talk) First, do it on Cloud Desktop, then we’ll gradually migrate to zero-Midway. Even if you use IAM roles on Cloud Desktop, you still need to update the ADA/AWS credentials, and for that Midway is needed.
+So let’s do this backend on your Cloud Desktop first—let’s skip ECS for now and look at it later. Host it on your Cloud Desktop because we’ll do multiple iterations on top of it. Make sure it’s a Git repo, so if I want to bring it to my Cloud Desktop, I can just pull from your repo and run it too.
+08:08 – 09:13 | Maxis API & Migration Phase
+That covers the backend. Now, what is the expectation? Remember the email Priyam sent last week about SIMs we resolved? Can we do the same for MENA as well? For that, the Maxis API I mentioned last week comes in.
+Currently, through Cloud Desktop you can do the AI-assisted comment via Maxis API. In the next phase, when we migrate to a complete ECS cluster, we’ll need authentication via Maxis, and we’ll figure out how to do that. Pankaj did it, so I don’t think it’ll be very hard.
+(Laughter) They took like 4 or 5 months! They just migrated recently. They were thinking about it even when he was on their team. I had given them the SIM template asking them to please do it, thinking they’d do it in IES as well.
+09:13 – 11:04 | Modular, Isolated Services
+The way I’m thinking about all these services we’re building: there will be components used everywhere—like the MENA knowledge base, similarly we’ll build an IN knowledge base, and you’re building a Maxis API pipeline. If you integrate Maxis directly into this backend, it won’t be usable in other projects. Since SIM is something we use in every project, create a separate endpoint for it and use that endpoint for this project—don’t integrate it directly as a package inside the backend.
+Everything we’re building—scheduler, backfill, DataNet/Cradle AAA pipeline—should be a separate, isolated service. That way, if something breaks, everything else keeps working, and you can just go fix that one instance. Same with these knowledge bases/skills: a separate skill for MENA, a separate skill for IN—plug and play. If we get a new project tomorrow, we don’t rebuild from scratch; we just plug in the existing endpoints.
+11:04 – 14:00 | Maxis API Status, MCP Connector on Quick & Allowlists
+Okay, what happened with Maxis?
+I looked into Maxis, but I didn’t understand much yet—I’ll need a day or two more.
+You have two things: Maxis API, and the MCP connector to Quick.
+For the MCP connector, tell me one thing: we already have an authentication allowlist in our CDK. When I tried connecting it via a custom connector, it wasn’t able to load the tools because it asks for aliases and Midway credentials. How do we allowlist that? We can do it via OAuth / federated sign-in.
+Do we want an allowlist in Quick or not?
+Yes, we definitely need an allowlist in Quick. I thought we’d keep it open? No, it can’t be open—IN data has to be in a secured cluster due to RBI guidelines.
+Right now, we’ve added 5–6 people to the list, so you don’t need to make a new list. But where do we build federated sign-in—inside CDK?
+That’s not the proper solution, because if a new PM joins and needs to use the MCP, we’d have to re-run the CDK pipeline again. What we should do instead is add an LDAP group (and maybe a separate one for WebLab too), so anyone added to the group gets authenticated automatically.
+Just a note: creating a federated OAuth client ID can take 1–2 weeks for approval (like with Telos).
+No, mine got done in a single day!
+Alright, I’ll try—I only checked yesterday.
+14:00 – 15:35 | Blockers & ASR Security Review
+Okay, what do you need right now? What are your blockers?
+ * An LDAP group—put that on me, I’ll create it.
+ * The ASR security review for MCP. When I tried raising it, it was flagging the entire AWS account (INP DSI Lambda) as an application instead of just MCP, which would mean we’d have to run security checks individually on all the Lambdas in that account. So I’m looking at how to dissect and scope it just to MCP. Do you need my help there? Not right now.
+Anything else? No, once the federated ID is done, the custom connector will work.
+Alright, write down three SIMs to raise today:
+ * Maxis API
+ * MCP connector on Quick
+ * ASR
+15:35 – 17:17 | Maxis API Read vs. Write Access
+What exactly do we want from Maxis API? It resolves SIMs, right?
+No, we need read and write access to Maxis API.
+I was just checking—Maxis API isn’t giving us write access, only read access (extracting data from SIMs).
+Wait, how are comments getting posted on other teams’ SIMs? Through Builder Box / Claude.
+Okay, if write access is only via Claude/Midway, then keep it simple:
+ * Keep the read part automated through Maxis API.
+ * On the dashboard, when a new SIM comes in, the answer template is already prepared with the data. Someone just needs to review it and click Submit.
+ * Only that final write part needs authentication via Midway/federated sign-in.
+We don’t even need Maxis for read if we do it via Midway, but doing the read via Maxis and the write via Midway works cleanly. Got it.
+17:17 – 18:25 | Akash’s Action Items & Keeping the KB Private
+Akash, you have two things: create two SIMs today—one for the backend, and one for the MENA knowledge base. Tag Abhinay on the KB SIM saying this is the knowledge base we’ll be using.
+And please keep this knowledge base private. When you create the Git repo, you get the option for public or private—keep it private. Don’t make it public even by mistake!
+(Laughter) They can have the backend and frontend deployment code—I don’t have a problem with people seeing deployment—but they can’t see the “brains”/knowledge behind it. Keep it private. Raise the SIM and I’ll send you the folder.
+18:25 – 20:50 | Sprint Timeline & SIM Folder Structure
+For the current sprint you guys are filling out, set the end date to December 31. Starting next year in January, we’ll do 1-month sprints. (And if SIMs carry forward, that’s not a problem.)
+Now, which SIM folder should you use? Under BI Horizontals, there’s an Advanced Analytics path. All internal development, infra building, and anything within the team goes under Advanced Analytics. The DSI and WebLab Analysis folders are strictly for customers/PMs to come and raise requests.
+(Joking about how confusing the folder name was before and how SIMs were moving around.)
+So, Akash, raise two SIMs under Advanced Analytics:
+ * Backend development (on Cloud Desktop using Claude Code)
+ * Knowledge base
+Update everything in those SIMs twice a week (not every day).
+20:50 – 22:35 | Siddharth’s Status, Deadlines & Access
+Siddharth, you don’t really have anything new this sprint.
+(Jokes) He’s WFH tomorrow and on leave the day after—whatever happens, he’ll do the Maxis work!
+There’s one image-related item left from last week—just put that in the SIM. And for the three SIMs you need to raise (ASR, Maxis API, MCP connector on Quick), please do those before 2:30 PM today, because we have a 3:00 PM meeting and I’ll review them before then.
+Do you guys have access to the Sprint tracker? One says no, another says yes—they have different access.
+22:35 – 24:05 | Banter on Akash’s Alias & Name
+Akash, what’s your alias? duvreddy.
+(Wait—Akash isn’t your name at home? No, Duvuru is my surname, Akash is my first name! Because my PAN card says “Duvuru Akash Reddy,” they took Akash as my middle name—that’s why everyone was confused searching for you on Slack!)
+(Laughter and banter comparing alias lengths like jkuldio / 7–8 characters and whether aliases can be changed—they can’t.)
+24:05 – 25:35 | Sprint Sheet & Repository Check-in
+Okay, I’ve given you guys access to the Sprint sheet. It’s very simple: title, URL, and assignee. Please fill it out before 2:30 PM.
+Akash, did you get time to look at the repositories and architecture?
+Yes, I saw the architecture and got the context, though I still need to look inside the details.
+Getting the context is fine for now.
+(Jokes about someone still not having WebLab dashboard access—"he’ll just keep you on backend!")
+25:35 – 26:26 | Wrap-Up
+Alright then, you guys can head out. I’ll connect with the other two—Yamini and [name].
+(Light banter about Yamini asking why she wasn’t told earlier, and where she lives. End of speech followed by movement/rustling noise from ~25:55 onward.)
