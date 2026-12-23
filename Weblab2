@@ -1,0 +1,44 @@
+Speaker 1: ...the build you're creating in the backend right now, because you're working until tomorrow, and after that you'll be on leave, right? For three or four days. So whatever you're working on right now, push it to Git—not only the knowledge base, the backend service as well. Okay?
+Speaker 2: Okay.
+Speaker 1: Once it's there, even if you're not around, anyone on our team can pull it onto their Cloud Desktop and basically install it. So whatever is there, they can take it forward from that point, right?
+Speaker 2: Okay.
+Speaker 1: Okay.
+Speaker 2: This one is the inpay one, but...
+Speaker 1: Yes, inpay. You can get the BDC Holding one as well.
+Speaker 1: But you don't have access to BDC Holding, right? Leave it then. Do it in the inpay one [unclear].
+Speaker 2: Okay, but it'll be open source. Is that okay?
+Speaker 1: Yeah, okay, do it there for right now. We'll see how to move it later.
+Speaker 2: Okay, because I'm keeping it private, but it shows it's in public source. Okay.
+Speaker 1: Okay.
+Speaker 2: Yeah, okay.
+Speaker 1: Okay. Alright, okay. Let me know once it's done. If you get stuck, please message me—don't stay stuck on the same thing for a very long time.
+Speaker 2: Yeah, that's what I mean. If I need to message you...
+Speaker 1: Huh? It's just a package, right? If you're spending this much time just to put something on Git, you're basically wasting your time.
+Speaker 2: Ah yeah, I mean I hadn't seen anyone doing that. Previously I thought I'd push it directly to Git. Actually, I didn't know code.amazon is what we use for Git and all—I thought we were directly using GitHub.
+Speaker 1: No, no, no. code.amazon only. Use that, okay?
+Speaker 2: Yeah, yeah, that's right.
+Speaker 1: And on your Cloud Desktop, how are you building? You're using Claude Code there?
+Speaker 2: Uh, yeah, I'm using that.
+Speaker 1: You're using Claude Code, right? So—
+Speaker 2: Actually for now, I did it locally. It's there on Cloud Desktop too, so I can use both.
+Speaker 1: I'll tell you why to use Cloud Desktop and why I'm pushing for it. Even when you're offline—say suppose you log out by 5 or 6 PM, right? You can start a workflow in Cloud Desktop, tell it what needs to be done, and close your laptop. It still keeps running in the backend, okay? Tomorrow morning when you log back in, the build is already there for you.
+Speaker 2: Okay.
+Speaker 1: So you can ask it to do a headless run. It'll do it for you, okay?
+Speaker 2: Okay.
+Speaker 1: Ask it to do a headless run and give it the target of what needs to be done. It'll start a workflow and do everything on its own.
+Speaker 2: Okay.
+Speaker 1: Okay. Then of course you have to review it in the morning—don't tell me, "Claude did it and I don't know what it did."
+Speaker 2: No, no, no.
+Speaker 2: And one more thing—in this one, you specifically need it in the backend?
+Speaker 1: See, I need it to be hosted on your Cloud Desktop first, okay? If it's hosted on your Cloud Desktop and the code is in a Git repo, then I can pull the code onto my Cloud Desktop and host it there as well. So even when you're offline or on leave, I can keep the work moving.
+Speaker 2: Done. Okay.
+Speaker 1: Just make sure of these two things: the code should be written in a way that it can be hosted on a Cloud Desktop, and the code should be on Git. That's it. Just these two things.
+Speaker 2: Okay.
+Speaker 1: Okay?
+Speaker 2: Yeah.
+Speaker 1: And update the SIMs, man.
+Speaker 2: Yeah, I'll get everything done by today. If anything is needed, I'll let you know today.
+Speaker 1: Yeah, message me. Don't stay blocked on the same thing for a very long time.
+Speaker 2: Yeah, okay.
+Speaker 1: Okay. Alright, bye.
+Speaker 2: Yeah.
