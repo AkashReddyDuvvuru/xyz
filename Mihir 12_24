@@ -1,0 +1,49 @@
+The audio is already predominantly in English, featuring an Indian English technical discussion between two colleagues, interspersed with a few common Hindi/Urdu conversational fillers (such as theek hai meaning "okay/alright," jo bhi hai meaning "whatever is there," chalo meaning "okay/let's go," na used as a tag question like "right?", and kya naam hai uska meaning "what is his name?").
+Here is the cleaned-up English translation and transcript of their conversation:
+Speaker 1: ...of a zip file for a skill, that becomes a problem. Because suppose Abhinav updates the actual skill file two days from now, right? That update will not... that’s why what we thought of is that we will go via a Git route.
+Speaker 2: Ah, yeah. Actually, for now I...
+Speaker 1: That’s the right way. You are doing it the right way, but I want you to create a kind of very simple front-end, right? Something that does this thing.
+Speaker 2: Okay. Actually, last time you said we could do the front-end later, so that’s why I didn't create any front-end for right now.
+Speaker 1: No, no—a front-end in Claude Desktop only. Not like—how do I say this—not like a chatbot or anything. So, hosted in your Claude Desktop. In your Claude Desktop, it will use all the credentials that only you have, so you don't need to create an AWS Poller, Lambda, ECS—you don't need to do any of that, alright? So it will be in your Claude Desktop. What it will do are very simple things. Like, suppose there will be a place where anyone can put a symlink there, alright? From the symlink, it will summarize it, run the queries, and give you the output.
+Speaker 2: Yeah.
+Speaker 1: That is one. Anyone who wants to, you know, search... it will do that. So all these commands that you have written here, right? So this is basically... you can parameterize it, is what I'm trying to say. Like, echo what metrics are in KB for AE wallet. So whatever is inside that underscore, it can be a parameter that can be fed in by the user. The rest, everything remains the same, alright? I mean, this is what they were doing previously anyway, and that's the bottleneck.
+Speaker 2: Ah, yeah... your voice is breaking up... Hello? Hello?
+Speaker 1: Is it better now?
+Speaker 2: Ah, it's okay, yeah.
+Speaker 1: I am saying that they were doing this anyway, so it does not help them in any meaningful way right now.
+Speaker 2: Okay.
+Speaker 1: You are able to set it up, you are able to do it right now, alright? That’s a good thing, but you need to put it in a central environment somewhere. What I... so I don't expect an ECS or EC2 instance; I just expect a Claude Desktop setup from you. Can you just put it in Claude Desktop and, you know, build a very simple front-end?
+Speaker 2: In Claude Desktop, I actually ran it in Claude Desktop too. Yes, this is Claude Desktop where I ran everything. Everything is uploaded into Claude Desktop as well. From here, what I need to do is set up a Git repo for it. Actually, the main thing for the Git repo is what I'm stuck on right here. So, I mean, which bundle do I need to use and what are the repos? I mean, up until now I haven't created any bundles or any packages.
+Speaker 1: We discussed this yesterday, right? That you'll be using NPT-DSI-Lambda.
+Speaker 2: In what?
+Speaker 1: We discussed this yesterday, right? To use NPT-DSI-Lambda.
+Speaker 2: Ah, no, that one—in NPT-DS-Lambda, yeah, this one only, right? In this one.
+Speaker 1: Yeah, we discussed this yesterday itself.
+Speaker 2: Ah, no, actually yesterday I said it will be public if I upload it into this one.
+Speaker 1: Yeah, I told you to do it in public. When we move it to prod, we'll figure out a way to get it back to private.
+Speaker 2: Okay.
+Speaker 1: Right now, for testing, keep it in public. That's what I told you yesterday.
+Speaker 2: Hmm. That's what... I mean, I keep getting that it's private and needs to stay like that, so I didn't create that one. But I ran it in the background—I mean, for Claude and local, everything. First I tried locally, so the results are coming out. Next, I tried shifting into the desktop and all. The only thing I need to make next will be setting it up into ECS; that is what's left. So you need a front-end right now?
+Speaker 1: That’s what I'm saying: do the front-end first in Claude Desktop only.
+Speaker 2: Okay.
+Speaker 1: Then, once the front-end suits everyone—because there will be feedback, people saying, "Hey, this is not working, maybe we need to add this and that"—we'll gather all those, and again do it on Claude Desktop only. Once we have a sign-off from everyone that this works and this is the thing that we need in prod, then we will move to ECS. Don't go to ECS yet. Host a front-end in Claude Desktop only. It is very simple to do it, trust me. Let me see if I have the exact code for that, just a second...
+(Pause while searching)
+Speaker 1: See if you have access to this.
+Speaker 2: Which one?
+Speaker 1: Do you have access to this?
+Speaker 2: Uh, it's loading... Yeah, I have access to that.
+Speaker 1: You have access, right?
+Speaker 2: Yeah.
+Speaker 1: Ah, so if you see this, just put this code in your Claude Code, alright? I'll just give you this workspace. So this is the dashboard that that guy had created...
+Speaker 2: Hmm, Siddharth, yeah.
+Speaker 1: ...that he created, alright? And this dashboard was only hosted in Claude Desktop; it was not there in ECS or anywhere, alright? So most of the code and reusable things, you will get from here. Ask your Claude to do it. I don't think it will be very much of a job, alright? It's already 11:44 now. Let's connect again at 4:00 or something, alright, to see where we are. And let's have that guy on the call too—what's his name? Kuldeep.
+Speaker 2: Kuldeep.
+Speaker 1: Because whatever is left, he will pick it up while you're on leave, right?
+Speaker 2: Yeah, then okay, I will make as much as possible today. I will build this dashboard and everything.
+Speaker 1: Yeah, try to build this dashboard and the... so two different links, huh? One is for your knowledge base, and one Git is for the dashboard, alright? Two different things, okay?
+Speaker 2: Yeah, okay.
+Speaker 1: Alright, put it in public NPT-DSI-Lambda, no issue, alright?
+Speaker 2: Okay, okay. If it were my choice, I would have created it right at the start, but I was thinking it wouldn't work like that, so that's why I got stuck.
+Speaker 1: Listen, even if you do it in the wrong place, what's the worst that will happen? We'll delete it. Just do it. If you don't do it, that's the bigger problem, alright?
+Speaker 2: Alright, okay then. Thank you. Yeah.
+
